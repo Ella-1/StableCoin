@@ -1,77 +1,27 @@
-1. Stable Coin that is ancored relative stability > $1.00
-    1. chainlink pricefeed
-    2. set a functionto echange ETH & BTC
-2. stablity mechnism(miniting): Algorithmic(Decentrilized)
-    1.People can only mint coin if they have enough colleteral
-3. Colleteral: Exogeneous(crypto) (BTC,ETH)
-    1. wETH
-    2.wBTC
+# Decentralised stablecoin
 
+A stablecoin designed to stay close to $1. People can only create coins if they first lock up enough crypto as security.
 
+## What it does
 
-## Foundry
+- Accepts wrapped ETH and wrapped BTC as collateral
+- Gets live prices from Chainlink price feeds
+- Requires at least $200 of collateral for every $100 of coins
+- Lets others close an unsafe position and earn a 10% bonus
+- Includes unit tests, plus an invariant test that the collateral is worth more than the total supply
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+## Built with
 
-Foundry consists of:
+Solidity, Foundry, OpenZeppelin and Chainlink
 
--   **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
--   **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
--   **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
--   **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## Run it
 
-## Documentation
-
-https://book.getfoundry.sh/
-
-## Usage
-
-### Build
-
-```shell
-$ forge build
+```bash
+git submodule update --init --recursive
+forge build
+forge test
 ```
 
-### Test
+## Note
 
-```shell
-$ forge test
-```
-
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+The main logic is in `src/DSCEngine.sol`. I built this while learning. It is not audited, so do not use it with real money.
